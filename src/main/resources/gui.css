@@ -1,0 +1,61 @@
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #f1f5f7;
+    -fx-text-fill: #172d45;
+    -fx-accent: #087e83;
+    -fx-focus-color: #075a99;
+    -fx-faint-focus-color: #075a9933;
+}
+.chart .axis { -fx-tick-label-font-size: 14px; }
+.chart .axis-label { -fx-font-size: 14px; }
+.chart .chart-title { -fx-font-size: 16px; }
+.label { -fx-text-fill: #172d45; }
+.header { -fx-padding: 21 26; -fx-background-color: white; -fx-border-color: transparent transparent #ccd8df transparent; }
+.app-title { -fx-font-size: 25px; -fx-font-weight: bold; }
+.muted { -fx-text-fill: #4c6171; -fx-font-size: 12px; }
+.sidebar { -fx-background-color: #e8eff3; }
+.scroll-pane { -fx-background-color: transparent; -fx-padding: 0; }
+.scroll-pane > .viewport { -fx-background-color: transparent; }
+.eyebrow { -fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #3a5368; -fx-padding: 7 0 0 0; }
+.path-label { -fx-text-fill: #385164; -fx-padding: 0 2 4 2; }
+.surface { -fx-background-color: white; -fx-background-radius: 7; -fx-border-radius: 7; -fx-border-color: #ccd8df; -fx-padding: 13 18; }
+.word-count { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #08676c; }
+.conclusion { -fx-font-size: 13px; }
+.section-title { -fx-font-size: 16px; -fx-font-weight: bold; }
+.button { -fx-min-height: 36px; -fx-padding: 7 13; -fx-background-color: white; -fx-text-fill: #17364e; -fx-border-color: #9aacb9; -fx-border-radius: 4; -fx-background-radius: 4; -fx-cursor: hand; }
+.button:hover { -fx-background-color: #e0f0f1; -fx-border-color: #087e83; }
+.button:pressed { -fx-background-color: #c5e4e6; }
+.button.primary { -fx-background-color: #08777c; -fx-border-color: #08777c; -fx-text-fill: white; -fx-font-weight: bold; }
+.button.primary:hover { -fx-background-color: #065f63; }
+.button:disabled { -fx-opacity: 0.58; }
+.text-field, .combo-box { -fx-min-height: 34px; -fx-background-color: white; -fx-border-color: #9aacb9; -fx-border-radius: 4; -fx-background-radius: 4; }
+.check-box { -fx-min-height: 32px; -fx-text-fill: #172d45; }
+.check-box .box { -fx-background-color: white; -fx-border-color: #657e90; -fx-border-radius: 3; -fx-padding: 4; }
+.check-box:selected .mark { -fx-background-color: #08676c; }
+.button:focused, .text-field:focused, .combo-box:focused, .check-box:focused .box, .table-view:focused, .scroll-pane:focused {
+    -fx-border-color: #075a99;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, #075a9944, 4, 0, 0, 0);
+}
+.filter-bar { -fx-alignment: center-left; }
+.table-view { -fx-background-color: white; -fx-border-color: #bdcbd4; -fx-border-radius: 4; }
+.table-view .column-header, .table-view .filler { -fx-background-color: #e4edf2; -fx-size: 36; -fx-border-color: transparent #c5d2db #c5d2db transparent; }
+.table-view .column-header .label { -fx-text-fill: #233f56; -fx-alignment: center-left; -fx-padding: 0 7; }
+.table-row-cell { -fx-cell-size: 32px; -fx-background-color: white; }
+.table-row-cell:odd { -fx-background-color: #f3f7f9; }
+.table-row-cell:selected { -fx-background-color: #d1eaed; }
+.table-row-cell:selected .text { -fx-fill: #102f42; }
+.table-row-cell:focused { -fx-border-color: #075a99; }
+.table-cell { -fx-text-fill: #172d45; -fx-padding: 6 9; }
+.chart-title { -fx-font-size: 14px; -fx-text-fill: #172d45; }
+.chart-plot-background { -fx-background-color: #f7fafb; }
+.chart-bar { -fx-bar-fill: #08676c; -fx-background-color: #08676c; -fx-background-insets: 0; -fx-background-radius: 0; }
+.share-value { -fx-fill: #172d45; -fx-font-size: 13px; -fx-font-weight: bold; -fx-stroke: white; -fx-stroke-width: 0.25px; }
+.share-value-inside { -fx-fill: white; -fx-stroke: transparent; }
+.share-marker { -fx-fill: #08676c; -fx-stroke: white; -fx-stroke-width: 1.5px; }
+.axis { -fx-tick-label-fill: #3a5368; -fx-font-size: 11px; }
+.axis-label { -fx-text-fill: #3a5368; }
+.status-bar { -fx-padding: 12 24; -fx-background-color: white; -fx-border-color: #ccd8df transparent transparent transparent; -fx-alignment: center-left; -fx-min-height: 48; }
+.progress-indicator { -fx-progress-color: #08777c; }
+.tooltip { -fx-background-color: #172d45; -fx-text-fill: white; -fx-font-size: 12px; }

@@ -1,0 +1,83 @@
+plugins {
+    id 'java'
+    id 'application'
+    id 'jacoco'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
+    id 'com.gradleup.shadow' version '8.3.6'
+}
+
+group = 'ru.coursework'
+version = '1.0.0'
+
+repositories { mavenCentral() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+application {
+    mainClass = 'ru.coursework.analyzer.cli.Main'
+    applicationDefaultJvmArgs = ['-Xmx512m', '-Dfile.encoding=UTF-8']
+}
+javafx {
+    version = '21.0.7'
+    modules = ['javafx.controls', 'javafx.swing']
+}
+dependencies {
+    implementation 'com.github.rholder:snowball-stemmer:1.3.0.581.1'
+    implementation 'org.apache.poi:poi-ooxml:5.4.1'
+    implementation 'org.apache.poi:poi-scratchpad:5.4.1'
+    implementation 'org.apache.logging.log4j:log4j-api:2.24.3'
+    runtimeOnly 'org.apache.logging.log4j:log4j-core:2.24.3'
+    testImplementation platform('org.junit:junit-bom:5.12.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.withType(Jar).configureEach {
+    from('THIRD-PARTY-NOTICES.md') { into 'META-INF' }
+}
+distributions {
+    main {
+        contents { from('THIRD-PARTY-NOTICES.md') }
+    }
+}
+tasks.withType(Javadoc).configureEach {
+    options.jFlags('-Dfile.encoding=COMPAT')
+    options.encoding = 'UTF-8'
+    options.charSet = 'UTF-8'
+    options.addStringOption('Xdoclint:none', '-quiet')
+}
+test {
+    useJUnitPlatform()
+    systemProperty 'guiSmoke', System.getProperty('guiSmoke', 'false')
+    finalizedBy jacocoTestReport
+}
+jacoco { toolVersion = '0.8.13' }
+jacocoTestReport {
+    dependsOn test
+    reports { xml.required = true; html.required = true }
+}
+tasks.register('jacocoCoverageGate', JacocoCoverageVerification) {
+    dependsOn test
+    executionData test
+    sourceSets sourceSets.main
+    violationRules {
+        rule { limit { counter = 'LINE'; minimum = 0.80 } }
+    }
+}
+tasks.register('runGui', JavaExec) {
+    group = 'application'
+    description = 'Start the JavaFX desktop application.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'ru.coursework.analyzer.gui.GuiLauncher'
+}
+shadowJar {
+    archiveClassifier = 'all'
+    mergeServiceFiles()
+    exclude 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA'
+    manifest { attributes 'Main-Class': application.mainClass.get() }
+}
+startScripts {
+    doLast {
+        def original = windowsScript.text
+        def gui = original.replace('ru.coursework.analyzer.cli.Main', 'ru.coursework.analyzer.gui.GuiLauncher')
+        new File(outputDir, 'text-topic-analyzer-gui.bat').text = gui
+    }
+}

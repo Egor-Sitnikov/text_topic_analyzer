@@ -1,0 +1,87 @@
+@startuml
+title Анализатор тематики — основные классы и зависимости
+skinparam classAttributeIconSize 0
+hide empty members
+package "cli" {
+  class Main {
+    +{static} main(args: String[]): void
+    +{static} run(args, out, err): int
+  }
+}
+package "gui" {
+  class GuiLauncher
+  class AnalyzerApp
+  GuiLauncher ..> AnalyzerApp : запускает
+}
+package "io" {
+  class DocumentReader {
+    +read(path): String
+    +read(path, charset): String
+  }
+  class CsvExporter {
+    +write(result: AnalysisResult, path): void
+  }
+}
+package "core" {
+  enum Topic {
+    MEDICINE
+    HISTORY
+    PROGRAMMING
+    NETWORKS
+    CRYPTOGRAPHY
+    FINANCE
+  }
+  class DictionaryLoader {
+    +loadBuiltIn(): List
+    +load(path): List
+    +merge(first, second): List
+  }
+  class TextAnalyzer {
+    +analyze(text, dictionary, stemming): AnalysisResult
+  }
+  class TextNormalization <<internal>>
+  class DictionaryEntry <<record>> {
+    topic: Topic
+    expression: String
+  }
+  class EntryStatistics <<record>> {
+    topic: Topic
+    expression: String
+    count: int
+    frequency: double
+  }
+  class TopicScore <<record>> {
+    topic: Topic
+    coveredWords: int
+    percentage: double
+  }
+  class AnalysisResult <<record>> {
+    totalWords: int
+    +conclusion(): String
+  }
+  DictionaryLoader ..> DictionaryEntry
+  DictionaryLoader ..> TextNormalization
+  TextAnalyzer ..> TextNormalization
+  TextAnalyzer ..> DictionaryEntry
+  TextAnalyzer ..> AnalysisResult
+  DictionaryEntry --> Topic
+  EntryStatistics --> Topic
+  TopicScore --> Topic
+  AnalysisResult *-- "0..*" EntryStatistics : entries
+  AnalysisResult *-- "6" TopicScore : scores
+  AnalysisResult --> "0..6" Topic : winners
+}
+Main ..> DocumentReader
+Main ..> DictionaryLoader
+Main ..> TextAnalyzer
+Main ..> CsvExporter
+AnalyzerApp ..> DocumentReader
+AnalyzerApp ..> DictionaryLoader
+AnalyzerApp ..> TextAnalyzer
+AnalyzerApp ..> CsvExporter
+CsvExporter ..> AnalysisResult
+note bottom of AnalysisResult
+  Неизменяемый снимок результата.
+  Процент — покрытие слов, не вероятность.
+end note
+@enduml

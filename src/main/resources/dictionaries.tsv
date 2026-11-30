@@ -1,0 +1,167 @@
+# Авторский учебный словарь. Не предназначен для медицинских или финансовых решений.
+MEDICINE	врач
+MEDICINE	пациент
+MEDICINE	диагноз
+MEDICINE	симптом
+MEDICINE	терапия
+MEDICINE	хирургия
+MEDICINE	антибиотик
+MEDICINE	вакцина
+MEDICINE	иммунитет
+MEDICINE	кардиология
+MEDICINE	неврология
+MEDICINE	анатомия
+MEDICINE	физиология
+MEDICINE	инфекция
+MEDICINE	анализ крови
+MEDICINE	артериальное давление
+MEDICINE	сердечный ритм
+MEDICINE	дыхательная система
+MEDICINE	костный мозг
+MEDICINE	первая помощь
+MEDICINE	клиническое исследование
+MEDICINE	лечебная физкультура
+MEDICINE	рентгенография
+MEDICINE	ультразвуковое исследование
+MEDICINE	медицинская реабилитация
+MEDICINE	стационар
+HISTORY	летопись
+HISTORY	археология
+HISTORY	династия
+HISTORY	империя
+HISTORY	феодализм
+HISTORY	монархия
+HISTORY	хронология
+HISTORY	историография
+HISTORY	палеография
+HISTORY	античность
+HISTORY	средневековье
+HISTORY	возрождение
+HISTORY	реформация
+HISTORY	крепостное право
+HISTORY	дворцовый переворот
+HISTORY	промышленная революция
+HISTORY	исторический источник
+HISTORY	каменный век
+HISTORY	бронзовый век
+HISTORY	римская республика
+HISTORY	киевская русь
+HISTORY	великая хартия
+HISTORY	крестовый поход
+HISTORY	древний египет
+HISTORY	французская революция
+HISTORY	архивный документ
+PROGRAMMING	программирование
+PROGRAMMING	компилятор
+PROGRAMMING	интерпретатор
+PROGRAMMING	отладчик
+PROGRAMMING	рекурсия
+PROGRAMMING	полиморфизм
+PROGRAMMING	инкапсуляция
+PROGRAMMING	рефакторинг
+PROGRAMMING	байткод
+PROGRAMMING	java
+PROGRAMMING	python
+PROGRAMMING	javascript
+PROGRAMMING	исходный код
+PROGRAMMING	модульный тест
+PROGRAMMING	сборщик мусора
+PROGRAMMING	структура данных
+PROGRAMMING	объектный файл
+PROGRAMMING	стек вызовов
+PROGRAMMING	точка останова
+PROGRAMMING	лямбда выражение
+PROGRAMMING	система типов
+PROGRAMMING	обработка исключений
+PROGRAMMING	абстрактный класс
+PROGRAMMING	непрерывная интеграция
+PROGRAMMING	управление памятью
+PROGRAMMING	двоичный поиск
+NETWORKS	маршрутизатор
+NETWORKS	коммутатор
+NETWORKS	маршрутизация
+NETWORKS	подсеть
+NETWORKS	ethernet
+NETWORKS	tcp
+NETWORKS	udp
+NETWORKS	dns
+NETWORKS	dhcp
+NETWORKS	сетевой протокол
+NETWORKS	брандмауэр
+NETWORKS	межсетевой экран
+NETWORKS	сетевой пакет
+NETWORKS	маска подсети
+NETWORKS	таблица маршрутизации
+NETWORKS	пропускная способность
+NETWORKS	сетевой интерфейс
+NETWORKS	канальный уровень
+NETWORKS	транспортный уровень
+NETWORKS	виртуальная локальная сеть
+NETWORKS	доменное имя
+NETWORKS	шлюз по умолчанию
+NETWORKS	витая пара
+NETWORKS	оптоволоконный кабель
+NETWORKS	потеря пакетов
+NETWORKS	автономная система
+CRYPTOGRAPHY	криптография
+CRYPTOGRAPHY	шифрование
+CRYPTOGRAPHY	дешифрование
+CRYPTOGRAPHY	криптоанализ
+CRYPTOGRAPHY	шифротекст
+CRYPTOGRAPHY	криптосистема
+CRYPTOGRAPHY	криптостойкость
+CRYPTOGRAPHY	стеганография
+CRYPTOGRAPHY	криптографический ключ
+CRYPTOGRAPHY	открытый ключ
+CRYPTOGRAPHY	закрытый ключ
+CRYPTOGRAPHY	цифровая подпись
+CRYPTOGRAPHY	электронная подпись
+CRYPTOGRAPHY	блочный шифр
+CRYPTOGRAPHY	потоковый шифр
+CRYPTOGRAPHY	симметричное шифрование
+CRYPTOGRAPHY	асимметричное шифрование
+CRYPTOGRAPHY	хеш функция
+CRYPTOGRAPHY	обмен ключами
+CRYPTOGRAPHY	центр сертификации
+CRYPTOGRAPHY	криптографическая соль
+CRYPTOGRAPHY	одноразовый блокнот
+CRYPTOGRAPHY	эллиптическая кривая
+CRYPTOGRAPHY	атака перебором
+CRYPTOGRAPHY	имитозащита
+CRYPTOGRAPHY	сертификат ключа
+CRYPTOGRAPHY	расшифрование
+CRYPTOGRAPHY	криптограмма
+CRYPTOGRAPHY	блоковый шифр
+CRYPTOGRAPHY	блоковое шифрование
+CRYPTOGRAPHY	схема Файстеля
+CRYPTOGRAPHY	структура Файстеля
+CRYPTOGRAPHY	сеть Файстеля
+CRYPTOGRAPHY	раундовый ключ
+CRYPTOGRAPHY	лавинный эффект
+CRYPTOGRAPHY	режим сцепления блоков
+FINANCE	финансы
+FINANCE	облигация
+FINANCE	акция
+FINANCE	дивиденд
+FINANCE	инфляция
+FINANCE	дефляция
+FINANCE	ликвидность
+FINANCE	инвестиция
+FINANCE	кредит
+FINANCE	депозит
+FINANCE	бюджет
+FINANCE	банк
+FINANCE	налогообложение
+FINANCE	процентная ставка
+FINANCE	денежный поток
+FINANCE	фондовый рынок
+FINANCE	валютный курс
+FINANCE	кредитный риск
+FINANCE	инвестиционный портфель
+FINANCE	бухгалтерский баланс
+FINANCE	чистая прибыль
+FINANCE	оборотный капитал
+FINANCE	государственный долг
+FINANCE	ключевая ставка
+FINANCE	страховая премия
+FINANCE	рыночная капитализация

@@ -1,0 +1,85 @@
+# Дополнительный словарь по схеме Файстеля и блоковым шифрам.
+# UTF-8. Между идентификатором темы и выражением — табуляция.
+# Дополняет встроенный словарь. Для падежных форм включите «Поиск по основам».
+# Общие слова «ключ», «блок», «функция» отдельно намеренно не включены.
+CRYPTOGRAPHY	шифр Файстеля
+CRYPTOGRAPHY	схема шифрования Файстеля
+CRYPTOGRAPHY	схема расшифрования Файстеля
+CRYPTOGRAPHY	сбалансированная сеть Файстеля
+CRYPTOGRAPHY	несбалансированная сеть Файстеля
+CRYPTOGRAPHY	раунд шифрования
+CRYPTOGRAPHY	раунд расшифрования
+CRYPTOGRAPHY	раундовая функция
+CRYPTOGRAPHY	функция раунда
+CRYPTOGRAPHY	функция шифрования
+CRYPTOGRAPHY	функция расшифрования
+CRYPTOGRAPHY	подключ раунда
+CRYPTOGRAPHY	расписание ключей
+CRYPTOGRAPHY	ключ шифрования
+CRYPTOGRAPHY	ключ расшифрования
+CRYPTOGRAPHY	длина ключа
+CRYPTOGRAPHY	размер блока
+CRYPTOGRAPHY	блок открытого текста
+CRYPTOGRAPHY	блок шифротекста
+CRYPTOGRAPHY	левая половина блока
+CRYPTOGRAPHY	правая половина блока
+CRYPTOGRAPHY	перестановка половин
+CRYPTOGRAPHY	суммирование по модулю два
+CRYPTOGRAPHY	сложение по модулю два
+CRYPTOGRAPHY	исключающее или
+CRYPTOGRAPHY	xor
+CRYPTOGRAPHY	des
+CRYPTOGRAPHY	линейный криптоанализ
+CRYPTOGRAPHY	дифференциальный криптоанализ
+CRYPTOGRAPHY	таблица подстановок
+# Дополнение для учебных текстов о преобразованиях в схеме Файстеля.
+CRYPTOGRAPHY	алгоритм шифрования
+CRYPTOGRAPHY	алгоритм расшифрования
+CRYPTOGRAPHY	система шифрования
+CRYPTOGRAPHY	процедура шифрования
+CRYPTOGRAPHY	процедура расшифрования
+CRYPTOGRAPHY	результат шифрования
+CRYPTOGRAPHY	результат расшифрования
+CRYPTOGRAPHY	итерация шифрования
+CRYPTOGRAPHY	итерация расшифрования
+CRYPTOGRAPHY	ключ итерации
+CRYPTOGRAPHY	исходный ключ
+CRYPTOGRAPHY	основной ключ
+CRYPTOGRAPHY	размер ключа
+CRYPTOGRAPHY	бит ключа
+CRYPTOGRAPHY	сдвиг ключа
+CRYPTOGRAPHY	циклический сдвиг
+CRYPTOGRAPHY	циклический сдвиг ключа
+CRYPTOGRAPHY	генерация подключей
+CRYPTOGRAPHY	выработка ключа
+CRYPTOGRAPHY	формирование подключей
+CRYPTOGRAPHY	открытое сообщение
+CRYPTOGRAPHY	исходное сообщение
+CRYPTOGRAPHY	зашифрованное сообщение
+CRYPTOGRAPHY	расшифрованное сообщение
+CRYPTOGRAPHY	блок сообщения
+CRYPTOGRAPHY	блок открытого сообщения
+CRYPTOGRAPHY	битный блок
+CRYPTOGRAPHY	подблок
+CRYPTOGRAPHY	левый подблок
+CRYPTOGRAPHY	правый подблок
+CRYPTOGRAPHY	левая часть блока
+CRYPTOGRAPHY	правая часть блока
+CRYPTOGRAPHY	обмен половин
+CRYPTOGRAPHY	нелинейное преобразование
+CRYPTOGRAPHY	нелинейная функция
+CRYPTOGRAPHY	нелинейность
+CRYPTOGRAPHY	перемешивание
+CRYPTOGRAPHY	преобразование данных
+CRYPTOGRAPHY	итерационная процедура
+CRYPTOGRAPHY	табличная модель шифрования
+CRYPTOGRAPHY	пошаговая модель шифрования
+CRYPTOGRAPHY	диффузия
+CRYPTOGRAPHY	криптографическое рассеивание
+CRYPTOGRAPHY	криптографическое перемешивание
+CRYPTOGRAPHY	обратимость шифра
+CRYPTOGRAPHY	обратимость преобразования
+CRYPTOGRAPHY	стойкость шифра
+CRYPTOGRAPHY	атака на шифр
+CRYPTOGRAPHY	распространение ошибки
+CRYPTOGRAPHY	изменение бита

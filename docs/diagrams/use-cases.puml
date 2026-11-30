@@ -1,0 +1,35 @@
+@startuml
+title Анализатор тематики — варианты использования
+left to right direction
+actor "Пользователь" as User
+rectangle "Анализатор (CLI / JavaFX)" {
+  usecase "Анализировать документ" as Analyze
+  usecase "Прочитать TXT / DOC / DOCX" as Read
+  usecase "Найти выражения и\nрассчитать покрытие" as Match
+  usecase "Просмотреть темы и\nстатистику выражений" as View
+  usecase "Выбрать кодировку TXT" as Encoding
+  usecase "Добавить внешний\nTSV-словарь" as Dictionary
+  usecase "Включить эвристические\nосновы" as Stem
+  usecase "Экспортировать CSV" as Export
+  usecase "Получить справку CLI" as Help
+}
+User --> Analyze
+User --> View
+User --> Encoding
+User --> Dictionary
+User --> Stem
+User --> Export
+User --> Help
+Analyze ..> Read : <<include>>
+Analyze ..> Match : <<include>>
+Analyze ..> View : <<include>>
+note right of Export
+  Предусловие: получен результат анализа.
+  Замена существующего файла —
+  только с разрешения пользователя.
+end note
+note bottom of Analyze
+  Кодировка, внешний словарь и основы —
+  необязательные настройки до анализа.
+end note
+@enduml
