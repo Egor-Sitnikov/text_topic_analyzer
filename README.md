@@ -7,26 +7,39 @@
 ## Установка и запуск в Windows
 
 1. Распакуйте проект в доступный для записи каталог.
-2. В этой рабочей копии **JDK 21 и Gradle 8.14.3 уже подготовлены в `.tools`**. `run.bat` находит их автоматически, системный PATH менять не требуется. Для отдельной копии исходников установите JDK 21 и задайте `JAVA_HOME`; Gradle загрузится через официальный Wrapper.
+2. Установите **JDK 21** и проверьте его командой `java -version`. При необходимости задайте `JAVA_HOME` на каталог JDK 21. **Gradle отдельно устанавливать не нужно:** включённый Gradle Wrapper автоматически загрузит **Gradle 8.14.3**. JDK и локальные инструменты из `.tools` в репозиторий не входят.
 3. Выполняйте команды из корня проекта. При первой сборке необходим Интернет для загрузки зависимостей из Maven Central и плагинов Gradle.
 
 Основной Windows-лаунчер:
 
-```bat
-run.bat gui
-run.bat cli examples\medicine.txt --csv result.csv
-run.bat build
+```powershell
+.\run.bat gui
+.\run.bat cli examples\medicine.txt --csv result.csv
+.\run.bat build
 ```
 
 `gui` запускает графический интерфейс, `cli` передаёт оставшиеся аргументы консольному приложению, `build` собирает проект. Можно также дважды щёлкнуть **`Открыть приложение.bat`**. Для путей с пробелами нужны двойные кавычки.
 
+В Windows PowerShell команды из текущей папки необходимо запускать с префиксом
+`.\`. Такая запись подходит и для CMD. Откройте терминал именно в корне проекта,
+где находятся `run.bat` и `gradlew.bat`.
+
 ### Прямой запуск через Gradle
 
-```bat
+```powershell
 java -version
 .\gradlew.bat --version
+.\gradlew.bat build
 .\gradlew.bat runGui
 ```
+
+Этими командами удобно проверять копию, скачанную с GitHub через **Code → Download ZIP**:
+сначала распакуйте архив и откройте терминал в папке с `gradlew.bat`.
+Для Java ожидается версия 21, для Gradle — 8.14.3, результат сборки —
+`BUILD SUCCESSFUL`. Обычная сборка выполняет обычные тесты, но **не запускает
+GUI-тесты и не обеспечивает проверку порога покрытия**. Полная проверка приведена ниже.
+Задача `runGui` остаётся активной, пока открыто приложение; для следующей команды
+закройте окно или откройте другой терминал.
 
 В GUI выберите документ, кодировку TXT и при необходимости внешний словарь; запустите анализ, просмотрите оценки тем и статистику выражений, затем сохраните CSV. Режим поиска по основам включается отдельно. Для Word-файлов выбор кодировки TXT не применяется.
 
@@ -36,7 +49,7 @@ java -version
 .\gradlew.bat shadowJar installDist
 java -jar build/libs/text-topic-analyzer-1.0.0-all.jar examples/medicine.txt --csv result.csv
 java -jar build/libs/text-topic-analyzer-1.0.0-all.jar --help
-build\install\text-topic-analyzer\bin\text-topic-analyzer-gui.bat
+.\build\install\text-topic-analyzer\bin\text-topic-analyzer-gui.bat
 ```
 
 `*-all.jar` — консольная точка входа с зависимостями. Для GUI используйте `runGui` или GUI-скрипт из `installDist`, а не консольную команду `java -jar`. Для передачи приложения копируйте **весь** каталог `build/install/text-topic-analyzer`, сохраняя `bin` и `lib`; на целевой машине нужна Java 21 и совместимая платформа JavaFX. Сборка не создаёт автономный образ JRE или MSI-установщик.
@@ -122,10 +135,10 @@ Snowball-стеммер в общем ядре. Точный режим по у�
 
 Стек: Java 21, Gradle 8.14.3, JavaFX 21.0.7, Apache POI 5.4.1, Log4j 2.24.3, JUnit 5.12.2; Shadow 8.3.6 и JaCoCo 0.8.13.
 
-```bat
+```powershell
 .\gradlew.bat test shadowJar installDist javadoc jacocoTestReport
 # Полная проверка с реальным GUI (нужен рабочий стол Windows):
-.\gradlew.bat "-DguiSmoke=true" test jacocoTestReport jacocoCoverageGate
+.\gradlew.bat "-DguiSmoke=true" test jacocoTestReport jacocoCoverageGate shadowJar installDist javadoc
 ```
 
 | Артефакт | Путь после успешного выполнения команды |
@@ -139,6 +152,22 @@ Snowball-стеммер в общем ядре. Точный режим по у�
 Фактические команды, найденные и исправленные ошибки и результаты проверок: [VERIFICATION.md](docs/VERIFICATION.md). GUI smoke создает реальные снимки в `build/gui-smoke/`. Для обычной проверки без рабочего стола GUI-тесты opt-in и пропускаются.
 
 Для русской Windows в `gradle.properties` задано `file.encoding=COMPAT` только у Gradle daemon: это устраняет несовпадение кодировки classpath-argfile Java launcher при кириллическом пути. Код Java, словари, CSV и JavaDoc по-прежнему используют UTF-8.
+
+### Возможные проблемы при запуске
+
+| Сообщение или ситуация | Что делать |
+|---|---|
+| PowerShell не распознаёт `run.bat`, хотя файл есть | Используйте `.\run.bat gui`. Для Wrapper — `.\gradlew.bat`. Убедитесь, что терминал открыт в корне проекта. |
+| Java не найдена или используется другая версия | Установите JDK 21, проверьте `java -version` и `.\gradlew.bat --version`. При нескольких установках укажите `JAVA_HOME` на JDK 21. |
+| Первая сборка долго загружает файлы | Wrapper скачивает Gradle и зависимости. Нужен доступ к Интернету; дождитесь окончания или проверьте ошибку сети. |
+| `MalformedInputException` при чтении | Для TXT выберите фактическую кодировку: UTF-8 или Windows-1251. Внешний TSV должен быть UTF-8. Для DOC/DOCX настройка кодировки TXT не применяется; если ошибка возникает на Word-файле, сохраните сведения о файле и сообщение ошибки для диагностики. |
+| `WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module ...'` | Предупреждение возможно при текущем запуске JavaFX через classpath. Само по себе не означает сбой. Если окно не открылось, проверьте последующие сообщения. |
+| В журнале кириллица отображается как `╨...` | Возможна несовместимость кодировок консоли. Это само по себе не доказывает повреждение документа. Проверьте текст в интерфейсе и экспортированный UTF-8 CSV. |
+| CSV уже существует | Выберите другое имя либо добавьте `--overwrite` для намеренной замены. |
+
+`BUILD SUCCESSFUL` после `runGui` подтверждает завершение задачи запуска,
+но не прохождение тестов и не успешность каждой операции внутри GUI.
+Для проверки используйте команды сборки и тестирования выше.
 
 * `src/main/java/ru/coursework/analyzer/core` — нормализация, словари, поиск и модель результата.
 * `src/main/java/ru/coursework/analyzer/io` — чтение документов и CSV.
